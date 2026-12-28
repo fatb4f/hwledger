@@ -1,0 +1,347 @@
+file_format: definition/2
+
+attributes:
+  - key: hwledger.entity.id
+    type: string
+    brief: Stable canonical identifier of the hardware entity.
+    stability: development
+    examples: ["inv:stm32g431-01", "salv:psu-iso-01"]
+  - key: hwledger.entity.source_kind
+    type:
+      members:
+        - {id: inventory, value: inventory, brief: Owned bench or stock inventory., stability: development}
+        - {id: salvage_donor, value: salvage_donor, brief: Salvage donor assembly for potential harvest., stability: development}
+        - {id: oss_project, value: oss_project, brief: Open-source hardware design repository., stability: development}
+        - {id: assembly_slot, value: assembly_slot, brief: Target bill-of-materials assembly slot., stability: development}
+    brief: Origin or lifecycle role of the hardware entity.
+    stability: development
+    examples: ["inventory", "salvage_donor"]
+  - key: hwledger.entity.taxon
+    type:
+      members:
+        - {id: silicon_mcu, value: "silicon:mcu", brief: Microcontroller silicon or dev board., stability: development}
+        - {id: silicon_fpga, value: "silicon:fpga", brief: FPGA silicon or dev board., stability: development}
+        - {id: silicon_pmic, value: "silicon:pmic", brief: Power management integrated circuit., stability: development}
+        - {id: power_poe_splitter, value: "power:poe_splitter", brief: Isolated or non-isolated PoE splitter., stability: development}
+        - {id: power_dc_dc_conv, value: "power:dc_dc_conv", brief: DC-DC converter stage., stability: development}
+        - {id: power_ac_dc_psu, value: "power:ac_dc_psu", brief: AC-DC power supply unit., stability: development}
+        - {id: actuation_fan_bldc, value: "actuation:fan_bldc", brief: Brushless DC cooling fan., stability: development}
+        - {id: sensor_imu, value: "sensor:imu", brief: Inertial measurement unit sensor., stability: development}
+        - {id: board_salvage_pcb, value: "board:salvage_pcb", brief: Salvaged donor PCB assembly., stability: development}
+    brief: Two-level functional hardware ontology taxon.
+    stability: development
+    examples: ["silicon:mcu", "power:ac_dc_psu"]
+  - key: hwledger.electrical.voltage_class
+    type:
+      members:
+        - {id: elv_logic, value: elv_logic, brief: "Extra-low logic voltage (<= 5.5 V).", stability: development}
+        - {id: elv_power, value: elv_power, brief: "Extra-low power voltage (> 5.5 V, <= 60 V).", stability: development}
+        - {id: lv_dc, value: lv_dc, brief: "Low voltage DC (> 60 V, <= 120 V).", stability: development}
+        - {id: hv_dc_bus, value: hv_dc_bus, brief: "High-voltage DC bus (> 120 V, <= 1000 V).", stability: development}
+        - {id: mains_ac, value: mains_ac, brief: "Mains AC (100-480 Vrms).", stability: development}
+    brief: Electrical hazard class governing h_hv barrier evaluation.
+    stability: development
+    examples: ["elv_logic", "mains_ac"]
+  - key: hwledger.electrical.isolation
+    type:
+      members:
+        - {id: none, value: none, brief: No galvanic isolation., stability: development}
+        - {id: functional, value: functional, brief: Functional insulation only., stability: development}
+        - {id: basic, value: basic, brief: Basic single-fault insulation., stability: development}
+        - {id: reinforced, value: reinforced, brief: Reinforced safety isolation., stability: development}
+        - {id: galvanic_verified, value: galvanic_verified, brief: Bench-verified galvanic isolation barrier., stability: development}
+    brief: Electrical isolation class of the hardware entity.
+    stability: development
+    examples: ["functional", "reinforced"]
+  - key: hwledger.electrical.nominal_v
+    type: double
+    brief: Nominal operating voltage in Volts (QUDT unit:V).
+    stability: development
+    examples: [3.3, 24.0, 120.0]
+  - key: hwledger.pkg.mount
+    type:
+      members:
+        - {id: tht, value: tht, brief: Through-hole technology., stability: development}
+        - {id: smd_gullwing, value: smd_gullwing, brief: Gull-wing surface mount., stability: development}
+        - {id: smd_leadless, value: smd_leadless, brief: Leadless SMD package such as QFN or DFN., stability: development}
+        - {id: bga, value: bga, brief: Ball grid array package., stability: development}
+        - {id: module_socket, value: module_socket, brief: Plug-in module or header socket., stability: development}
+        - {id: chassis_wire, value: chassis_wire, brief: Chassis or terminal-block wired assembly., stability: development}
+    brief: Mechanical mounting technology governing rework capability entailment.
+    stability: development
+    examples: ["tht", "module_socket"]
+  - key: hwledger.pkg.friction
+    type:
+      members:
+        - {id: trivial, value: trivial, brief: Tool-free or trivial rework., stability: development}
+        - {id: moderate, value: moderate, brief: Standard bench rework., stability: development}
+        - {id: hard, value: hard, brief: Complex rework requiring specialized tooling., stability: development}
+        - {id: destructive, value: destructive, brief: Destructive teardown required., stability: development}
+    brief: Mechanical rework friction level.
+    stability: development
+    examples: ["trivial", "moderate"]
+  - key: hwledger.oss.license
+    type:
+      members:
+        - {id: mit, value: "MIT", brief: MIT License., stability: development}
+        - {id: apache_2_0, value: "Apache-2.0", brief: Apache License 2.0., stability: development}
+        - {id: bsd_3_clause, value: "BSD-3-Clause", brief: BSD 3-Clause License., stability: development}
+        - {id: gpl_3_0_only, value: "GPL-3.0-only", brief: GNU GPL v3.0 only., stability: development}
+        - {id: cern_ohl_s_2_0, value: "CERN-OHL-S-2.0", brief: CERN Open Hardware Licence Strongly Reciprocal v2., stability: development}
+        - {id: cern_ohl_p_2_0, value: "CERN-OHL-P-2.0", brief: CERN Open Hardware Licence Permissive v2., stability: development}
+        - {id: oshwa_permissive, value: "OSHWA-Permissive", brief: OSHWA permissive certification license class., stability: development}
+        - {id: noassertion, value: "NOASSERTION", brief: License unspecified or unverified., stability: development}
+        - {id: proprietary_nda, value: "LicenseRef-Proprietary-NDA", brief: Proprietary NDA-restricted hardware design., stability: development}
+    brief: SPDX hardware or firmware license identifier.
+    stability: development
+    examples: ["MIT", "CERN-OHL-S-2.0"]
+  - key: hwledger.oss.doc_grade
+    type:
+      members:
+        - {id: black_box, value: black_box, brief: Undocumented black box., stability: development}
+        - {id: pinout_probed, value: pinout_probed, brief: Pinout empirically probed on bench., stability: development}
+        - {id: schematic_pdf, value: schematic_pdf, brief: Schematic PDF available., stability: development}
+        - {id: full_kicad_bom, value: full_kicad_bom, brief: Full editable KiCad design and BOM., stability: development}
+    brief: Documentation completeness grade of an OSS hardware project.
+    stability: development
+    examples: ["schematic_pdf", "full_kicad_bom"]
+  - key: hwledger.workbench.id
+    type: string
+    brief: Stable identifier of the physical or shared workbench profile.
+    stability: development
+    examples: ["home-bench-01", "foulab-electronics"]
+  - key: hwledger.workbench.cap
+    type:
+      members:
+        - {id: multimeter, value: multimeter, brief: Digital multimeter., stability: development}
+        - {id: bench_psu, value: bench_psu, brief: Current-limited bench power supply., stability: development}
+        - {id: oscilloscope, value: oscilloscope, brief: Storage oscilloscope., stability: development}
+        - {id: logic_analyzer, value: logic_analyzer, brief: Multi-channel logic analyzer., stability: development}
+        - {id: soldering_iron, value: soldering_iron, brief: Temperature-controlled soldering iron., stability: development}
+        - {id: hot_air_rework, value: hot_air_rework, brief: Hot-air SMD rework station., stability: development}
+        - {id: smd_qfn, value: smd_qfn, brief: Leadless QFN/DFN rework capability., stability: development}
+        - {id: bga_reball_station, value: bga_reball_station, brief: BGA reballing and preheater station., stability: development}
+        - {id: hv_isolation_xfmr, value: hv_isolation_xfmr, brief: High-voltage isolation transformer., stability: development}
+        - {id: hv_diff_probe, value: hv_diff_probe, brief: High-voltage differential oscilloscope probe., stability: development}
+        - {id: esd_mat, value: esd_mat, brief: Grounded ESD-safe work mat and wrist strap., stability: development}
+        - {id: swd_jtag_debugger, value: swd_jtag_debugger, brief: SWD/JTAG hardware debug probe., stability: development}
+        - {id: can_transceiver, value: can_transceiver, brief: CAN bus transceiver interface., stability: development}
+        - {id: thermal_camera, value: thermal_camera, brief: Infrared thermal inspection camera., stability: development}
+    brief: Canonical physical workbench capability key.
+    stability: development
+    examples: ["multimeter", "hv_isolation_xfmr"]
+  - key: hwledger.cbf.name
+    type:
+      members:
+        - {id: h_hv, value: h_hv, brief: High-voltage and bench-voltage safety barrier., stability: development}
+        - {id: h_rework, value: h_rework, brief: Workbench rework capability barrier., stability: development}
+        - {id: h_salvage, value: h_salvage, brief: Salvage and legal viability barrier., stability: development}
+    brief: Control Barrier Function identifier.
+    stability: development
+    examples: ["h_hv", "h_rework"]
+  - key: hwledger.cbf.admitted
+    type: boolean
+    brief: Whether all control barrier functions (h_hv, h_rework, h_salvage) admitted the action.
+    stability: development
+    examples: [true]
+  - key: hwledger.cbf.skip_reason
+    type:
+      members:
+        - {id: salvage_potted, value: salvage_potted, brief: Potted salvage donor skipped., stability: development}
+        - {id: salvage_destructive_friction, value: salvage_destructive_friction, brief: Destructive salvage teardown skipped., stability: development}
+        - {id: oss_proprietary_nda, value: oss_proprietary_nda, brief: Proprietary NDA design skipped., stability: development}
+    brief: Reason code for policy instant-skip.
+    stability: development
+    examples: ["salvage_potted", "oss_proprietary_nda"]
+  - key: hwledger.allocation.status
+    type:
+      members:
+        - {id: assigned, value: assigned, brief: Direct inventory assignment., stability: development}
+        - {id: substituted, value: substituted, brief: Admitted substitution from inventory or salvage., stability: development}
+        - {id: blocked_cbf, value: blocked_cbf, brief: Blocked by control barrier function., stability: development}
+        - {id: blocked_missing_caps, value: blocked_missing_caps, brief: Blocked by missing workbench capabilities., stability: development}
+        - {id: unfilled, value: unfilled, brief: No candidate available., stability: development}
+    brief: Allocation assignment status for an assembly slot.
+    stability: development
+    examples: ["assigned", "blocked_cbf"]
+  - key: hwledger.salvage.predicted_skip
+    type: boolean
+    brief: Whether Tier-2 policy predicted instant_skip prior to teardown audit.
+    stability: development
+    examples: [false]
+  - key: hwledger.salvage.observed_decision
+    type:
+      members:
+        - {id: skipped_confirmed, value: skipped_confirmed, brief: Operator confirmed skip decision., stability: development}
+        - {id: harvested_ok, value: harvested_ok, brief: Components harvested cleanly., stability: development}
+        - {id: harvest_failed, value: harvest_failed, brief: Harvest attempted but yielded unusable parts., stability: development}
+        - {id: aborted_safety, value: aborted_safety, brief: Teardown aborted on safety grounds., stability: development}
+    brief: Empirically observed teardown audit outcome.
+    stability: development
+    examples: ["harvested_ok", "skipped_confirmed"]
+  - key: hwledger.pipeline.run_id
+    type: string
+    brief: UTC run identifier (YYYYMMDDTHHMMSSZ).
+    stability: development
+    examples: ["20261228T120000Z"]
+  - key: hwledger.pipeline.stage
+    type:
+      members:
+        - {id: ingest, value: ingest, brief: Input normalization and provenance digest verification., stability: development}
+        - {id: entailment, value: entailment, brief: CUE v0.19.0 Tier-2 entailment and CBF evaluation., stability: development}
+        - {id: cbf_gate, value: cbf_gate, brief: Fail-closed CBF admission gate., stability: development}
+        - {id: allocation, value: allocation, brief: L3 BOM allocation and hysteresis evaluation., stability: development}
+        - {id: salvage_audit, value: salvage_audit, brief: L4 teardown calibration audit., stability: development}
+        - {id: parquet_publish, value: parquet_publish, brief: Polars Arrow/Parquet snapshot publication., stability: development}
+    brief: Stage of the polyglot hwledger control pipeline.
+    stability: development
+    examples: ["entailment", "parquet_publish"]
+  - key: hwledger.pipeline.redaction_clean
+    type: boolean
+    brief: Whether span attributes passed agy-admin redaction validation.
+    stability: development
+    examples: [true]
+
+entities:
+  - type: hwledger.asset
+    brief: Physical asset, salvage donor, OSS design, or assembly slot.
+    stability: development
+    identity:
+      - ref: hwledger.entity.id
+    description:
+      - {ref: hwledger.entity.source_kind, requirement_level: required}
+      - {ref: hwledger.entity.taxon, requirement_level: required}
+      - {ref: hwledger.electrical.voltage_class, requirement_level: recommended}
+  - type: hwledger.workbench
+    brief: Physical electronics workbench capability profile (B_k).
+    stability: development
+    identity:
+      - ref: hwledger.workbench.id
+
+spans:
+  - type: hwledger.pipeline.ingest
+    kind: internal
+    name:
+      note: Ingests and verifies provenance of raw hardware entity inputs.
+      templates:
+        - "hwledger.pipeline.ingest"
+    brief: Ingests raw hardware entity inputs into Tier-1 structural validation.
+    stability: development
+    entity_associations:
+      - all_of: [hwledger.asset]
+    attributes:
+      - {ref: hwledger.pipeline.run_id, requirement_level: required}
+      - {ref: hwledger.pipeline.stage, requirement_level: required}
+      - {ref: hwledger.entity.id, requirement_level: required}
+      - {ref: hwledger.entity.source_kind, requirement_level: required}
+      - {ref: hwledger.pipeline.redaction_clean, requirement_level: required}
+  - type: hwledger.entailment.evaluate
+    kind: internal
+    name:
+      note: Evaluates CUE v0.19.0 entailment and CBF barriers for one entity against a workbench.
+      templates:
+        - "hwledger.entailment.evaluate"
+    brief: Evaluates workbench capability entailment and CBF barriers for one entity.
+    stability: development
+    entity_associations:
+      - all_of: [hwledger.asset, hwledger.workbench]
+    attributes:
+      - {ref: hwledger.pipeline.run_id, requirement_level: required}
+      - {ref: hwledger.entity.id, requirement_level: required}
+      - {ref: hwledger.entity.source_kind, requirement_level: required}
+      - {ref: hwledger.entity.taxon, requirement_level: required}
+      - {ref: hwledger.electrical.voltage_class, requirement_level: required}
+      - {ref: hwledger.electrical.isolation, requirement_level: recommended}
+      - {ref: hwledger.electrical.nominal_v, requirement_level: opt_in}
+      - {ref: hwledger.workbench.id, requirement_level: required}
+      - {ref: hwledger.cbf.admitted, requirement_level: required}
+      - {ref: hwledger.pipeline.redaction_clean, requirement_level: required}
+  - type: hwledger.cbf.gate
+    kind: internal
+    name:
+      note: Evaluates an individual fail-closed Control Barrier Function gate.
+      templates:
+        - "hwledger.cbf.gate"
+    brief: Records the verdict of a single CBF gate (h_hv, h_rework, h_salvage).
+    stability: development
+    entity_associations:
+      - all_of: [hwledger.asset, hwledger.workbench]
+    attributes:
+      - {ref: hwledger.pipeline.run_id, requirement_level: required}
+      - {ref: hwledger.entity.id, requirement_level: required}
+      - {ref: hwledger.workbench.id, requirement_level: required}
+      - {ref: hwledger.cbf.name, requirement_level: required}
+      - {ref: hwledger.cbf.admitted, requirement_level: required}
+      - {ref: hwledger.pipeline.redaction_clean, requirement_level: required}
+  - type: hwledger.allocation.solve
+    kind: internal
+    name:
+      note: Solves L3 BOM allocation and substitution with hysteresis policy.
+      templates:
+        - "hwledger.allocation.solve"
+    brief: Solves BOM assembly-slot allocation against available inventory and workbenches.
+    stability: development
+    entity_associations:
+      - all_of: [hwledger.workbench]
+    attributes:
+      - {ref: hwledger.pipeline.run_id, requirement_level: required}
+      - {ref: hwledger.workbench.id, requirement_level: required}
+      - {ref: hwledger.allocation.status, requirement_level: required}
+      - {ref: hwledger.pipeline.redaction_clean, requirement_level: required}
+  - type: hwledger.salvage.audit
+    kind: internal
+    name:
+      note: Records an L4 empirical salvage teardown audit for skip calibration.
+      templates:
+        - "hwledger.salvage.audit"
+    brief: Records empirical salvage teardown audit evidence against predicted skip policy.
+    stability: development
+    entity_associations:
+      - all_of: [hwledger.asset, hwledger.workbench]
+    attributes:
+      - {ref: hwledger.pipeline.run_id, requirement_level: required}
+      - {ref: hwledger.entity.id, requirement_level: required}
+      - {ref: hwledger.workbench.id, requirement_level: required}
+      - {ref: hwledger.salvage.predicted_skip, requirement_level: required}
+      - {ref: hwledger.salvage.observed_decision, requirement_level: required}
+      - {ref: hwledger.pipeline.redaction_clean, requirement_level: required}
+
+metrics:
+  - name: hwledger.telemetry.conformance_ratio
+    brief: Fraction of live telemetry spans conforming to the hwledger.* Weaver V2 registry with zero violations.
+    instrument: gauge
+    unit: "1"
+    stability: development
+    attributes:
+      - {ref: hwledger.pipeline.run_id, requirement_level: required}
+  - name: hwledger.entailment.evaluations
+    brief: Number of hardware entity entailment and CBF evaluations completed.
+    instrument: counter
+    unit: "{evaluation}"
+    stability: development
+    attributes:
+      - {ref: hwledger.entity.taxon, requirement_level: required}
+      - {ref: hwledger.cbf.admitted, requirement_level: required}
+  - name: hwledger.allocation.substitutions
+    brief: Number of assembly-slot allocation outcomes by assignment status.
+    instrument: counter
+    unit: "{slot}"
+    stability: development
+    attributes:
+      - {ref: hwledger.allocation.status, requirement_level: required}
+  - name: hwledger.salvage.outcomes
+    brief: Number of empirical salvage teardown audit outcomes by predicted skip and observed decision.
+    instrument: counter
+    unit: "{audit}"
+    stability: development
+    attributes:
+      - {ref: hwledger.salvage.predicted_skip, requirement_level: required}
+      - {ref: hwledger.salvage.observed_decision, requirement_level: required}
+  - name: hwledger.pipeline.stage.duration
+    brief: Wall-clock duration of a polyglot hwledger pipeline stage.
+    instrument: histogram
+    unit: "s"
+    stability: development
+    attributes:
+      - {ref: hwledger.pipeline.stage, requirement_level: required}
+      - {ref: hwledger.entity.source_kind, requirement_level: recommended}

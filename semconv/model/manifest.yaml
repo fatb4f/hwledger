@@ -1,0 +1,4 @@
+file_format: definition_manifest/2.0
+schema_url: https://github.com/fatb4f/hwledger/schemas/0.1.0
+stability: development
+description: Custom hwledger.* telemetry and hardware ontology semantic conventions.

@@ -1,0 +1,4 @@
+{
+  "gen_ai.operation.name": "execute_tool",
+  "gen_ai.tool.name": "hwledger_validate"
+}

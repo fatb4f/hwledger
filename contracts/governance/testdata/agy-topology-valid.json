@@ -1,0 +1,39 @@
+{
+  "repository": "https://github.com/fatb4f/hwledger.git",
+  "integrationBranch": "integration/main",
+  "worktrees": [
+    {
+      "path": "/home/dev/src/hwledger",
+      "role": "main",
+      "branch": "main",
+      "headCommit": "4833279d1665f0560784954b086bc5d8028517d8",
+      "locked": false,
+      "prunable": false,
+      "clean": true,
+      "mergedIntoIntegration": false,
+      "mergedIntoMain": false
+    },
+    {
+      "path": "/home/dev/src/worktrees/hwledger/integration-main",
+      "role": "integration",
+      "branch": "integration/main",
+      "headCommit": "4833279d1665f0560784954b086bc5d8028517d8",
+      "locked": true,
+      "prunable": false,
+      "clean": true,
+      "mergedIntoIntegration": false,
+      "mergedIntoMain": false
+    },
+    {
+      "path": "/home/dev/src/worktrees/hwledger/feat-phase-a-bootstrap",
+      "role": "feature",
+      "branch": "feat/phase-a-bootstrap",
+      "headCommit": "c333333333333333333333333333333333333333",
+      "locked": false,
+      "prunable": false,
+      "clean": true,
+      "mergedIntoIntegration": false,
+      "mergedIntoMain": false
+    }
+  ]
+}

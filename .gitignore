@@ -1,0 +1,23 @@
+# Host-local Antigravity plugin configuration
+.agents/plugins.json
+
+# Out-of-Git private physical inventory & runtime anti-windup state
+inventory/
+state/
+*.parquet
+*.db
+*.sqlite
+
+# Build, virtualenv, and codegen scratch outputs
+build/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+semconv/dist/
+
+# Secrets & local environment
+.env
+.env.*
+secrets/
+*.tmp

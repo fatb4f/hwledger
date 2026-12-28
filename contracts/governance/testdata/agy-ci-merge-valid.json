@@ -1,0 +1,255 @@
+{
+  "targetCommit": "c333333333333333333333333333333333333333",
+  "baseCommit": "4833279d1665f0560784954b086bc5d8028517d8",
+  "expectedBaseRef": "integration/main",
+  "workflow": {
+    "conversation": {
+      "seedId": "seed-hwledger-phase-a-001",
+      "conversation": {
+        "conversationId": "conv-hwledger-phase-a-001",
+        "surface": "cli",
+        "promptDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "execution": {
+        "conversationId": "conv-hwledger-phase-a-001",
+        "surface": "cli",
+        "promptDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "events": [
+          {
+            "event": "result",
+            "result": {
+              "conversation_id": "conv-hwledger-phase-a-001",
+              "status": "success",
+              "response": "Validated hwledger Phase A contracts and gates.",
+              "duration_seconds": 1.4,
+              "num_turns": 1,
+              "usage": {
+                "input_tokens": 110,
+                "output_tokens": 40,
+                "thinking_tokens": 0,
+                "cache_read_tokens": 0,
+                "total_tokens": 150
+              }
+            }
+          }
+        ],
+        "result": {
+          "conversation_id": "conv-hwledger-phase-a-001",
+          "status": "success",
+          "response": "Validated hwledger Phase A contracts and gates.",
+          "duration_seconds": 1.4,
+          "num_turns": 1,
+          "usage": {
+            "input_tokens": 110,
+            "output_tokens": 40,
+            "thinking_tokens": 0,
+            "cache_read_tokens": 0,
+            "total_tokens": 150
+          }
+        }
+      },
+      "headCommit": "c333333333333333333333333333333333333333"
+    },
+    "planning": {
+      "milestone": {
+        "graphqlMilestone": {
+          "number": 1,
+          "state": "OPEN",
+          "title": "hwledger Phase A Bootstrap"
+        }
+      },
+      "parentIssue": {
+        "graphqlIssue": {
+          "id": "I_hwl_001",
+          "number": 1,
+          "state": "OPEN",
+          "title": "Bootstrap hwledger Phase A contracts and polyglot pipeline"
+        },
+        "milestone": {
+          "number": 1,
+          "state": "OPEN",
+          "title": "hwledger Phase A Bootstrap"
+        }
+      },
+      "subIssues": [
+        {
+          "parentIssueNumber": 1,
+          "graphqlIssue": {
+            "id": "I_hwl_002",
+            "number": 2,
+            "state": "OPEN",
+            "title": "Land Weaver V2, CUE v0.19 Tier 1/2 CBFs, and Python/Polars gates"
+          },
+          "milestone": {
+            "number": 1,
+            "state": "OPEN",
+            "title": "hwledger Phase A Bootstrap"
+          }
+        }
+      ],
+      "activeSubIssueNumber": 2
+    },
+    "worktree": {
+      "seed": {
+        "seedId": "seed-hwledger-phase-a-001",
+        "conversation": {
+          "conversationId": "conv-hwledger-phase-a-001",
+          "surface": "cli",
+          "promptDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "repository": "https://github.com/fatb4f/hwledger.git",
+        "baseRef": "refs/heads/integration/main",
+        "baseCommit": "4833279d1665f0560784954b086bc5d8028517d8",
+        "targetRole": "feature",
+        "targetBranch": "feat/phase-a-bootstrap",
+        "worktreePath": "/home/dev/src/worktrees/hwledger/feat-phase-a-bootstrap",
+        "locked": false,
+        "storage": "filesystem",
+        "treeSnapshot": {
+          "repo": "https://github.com/fatb4f/hwledger.git",
+          "ref": "refs/heads/integration/main",
+          "commitOID": "4833279d1665f0560784954b086bc5d8028517d8",
+          "entries": [
+            {"path": "contracts/governance/agy_tree_policy.cue", "kind": "file", "mode": "0644"},
+            {"path": "semconv/model/hwledger.yaml", "kind": "file", "mode": "0644"}
+          ],
+          "untracked": [],
+          "ignoredDirty": []
+        }
+      }
+    },
+    "pullRequest": {
+      "repository": "fatb4f/hwledger",
+      "number": 10,
+      "headBranch": "feat/phase-a-bootstrap",
+      "baseBranch": "integration/main",
+      "headCommit": "c333333333333333333333333333333333333333",
+      "baseCommit": "4833279d1665f0560784954b086bc5d8028517d8",
+      "draft": false,
+      "state": "OPEN",
+      "graphqlPR": {
+        "number": 10,
+        "title": "feat: bootstrap hwledger Phase A contracts and gates",
+        "state": "OPEN",
+        "headRefName": "feat/phase-a-bootstrap",
+        "baseRefName": "integration/main",
+        "headRefOid": "c333333333333333333333333333333333333333",
+        "baseRefOid": "4833279d1665f0560784954b086bc5d8028517d8",
+        "isDraft": false,
+        "mergeable": "MERGEABLE",
+        "mergeStateStatus": "CLEAN"
+      },
+      "cliView": {
+        "number": 10,
+        "title": "feat: bootstrap hwledger Phase A contracts and gates",
+        "state": "OPEN",
+        "headRefName": "feat/phase-a-bootstrap",
+        "baseRefName": "integration/main",
+        "headRefOid": "c333333333333333333333333333333333333333",
+        "baseRefOid": "4833279d1665f0560784954b086bc5d8028517d8",
+        "isDraft": false
+      },
+      "reviews": [
+        {
+          "review": {
+            "id": "PRR_hwl_001",
+            "state": "APPROVED",
+            "commit": {
+              "oid": "c333333333333333333333333333333333333333"
+            }
+          }
+        }
+      ],
+      "closingIssueNumbers": [2]
+    },
+    "status": "approved",
+    "telemetrySpan": {
+      "spanName": "agy.contract.validate contracts/basic_workflow",
+      "attributes": {
+        "agy.surface": "cli",
+        "agy.contract.package": "contracts/basic_workflow",
+        "agy.contract.admitted": true,
+        "agy.conversation.id": "conv-hwledger-phase-a-001"
+      }
+    },
+    "stageSpans": [
+      {
+        "stage": "conversation",
+        "span": {
+          "spanName": "agy.workflow.conversation conv-hwledger-phase-a-001",
+          "attributes": {
+            "agy.surface": "cli",
+            "agy.conversation.id": "conv-hwledger-phase-a-001",
+            "agy.conversation.prompt_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "agy.workflow.stage": "conversation"
+          }
+        }
+      }
+    ]
+  },
+  "graphqlCheckRuns": [
+    {
+      "headSha": "c333333333333333333333333333333333333333",
+      "checkRun": {
+        "name": "validate",
+        "status": "COMPLETED",
+        "conclusion": "SUCCESS",
+        "isRequired": true,
+        "checkSuite": {
+          "commit": {
+            "oid": "c333333333333333333333333333333333333333"
+          }
+        }
+      }
+    }
+  ],
+  "cliChecks": {
+    "headSha": "c333333333333333333333333333333333333333",
+    "exitCode": 0,
+    "checks": [
+      {
+        "name": "validate",
+        "bucket": "pass",
+        "state": "SUCCESS"
+      }
+    ]
+  },
+  "branchProtection": {
+    "branch": "integration/main",
+    "graphqlRule": {
+      "pattern": "integration/main",
+      "requiresStatusChecks": true,
+      "requiresStrictStatusChecks": true,
+      "requiresApprovingReviews": true,
+      "requiredApprovingReviewCount": 1,
+      "requiredStatusCheckContexts": ["validate"],
+      "dismissesStaleReviews": true,
+      "requiresConversationResolution": true,
+      "requiresLinearHistory": false,
+      "requiresCommitSignatures": false,
+      "isAdminEnforced": true,
+      "requireLastPushApproval": true
+    }
+  },
+  "telemetry": {
+    "commitOID": "c333333333333333333333333333333333333333",
+    "conversationId": "conv-hwledger-phase-a-001",
+    "promptDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "surface": "cli",
+    "contractPackage": "contracts/basic_workflow",
+    "runId": "run-hwledger-phase-a-001",
+    "fresh": true,
+    "assignedChecksOnce": true,
+    "redactionClean": true,
+    "contractSpan": {
+      "spanName": "agy.contract.validate contracts/basic_workflow",
+      "attributes": {
+        "agy.surface": "cli",
+        "agy.contract.package": "contracts/basic_workflow",
+        "agy.contract.admitted": true,
+        "agy.conversation.id": "conv-hwledger-phase-a-001"
+      }
+    }
+  },
+  "requestedMergeMethod": "merge"
+}

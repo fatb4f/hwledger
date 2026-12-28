@@ -1,0 +1,9 @@
+# semconv/templates/registry/polars/weaver.yaml
+params:
+  module_name: hwledger.polars_schema
+
+templates:
+  - template: "polars_schema.py.j2"
+    filter: '{schema_url: .schema_url, enum_attributes: (((.registry.attributes // []) | map(select(.type | (type == "object") and (.members != null)))) | unique_by(.key) | sort_by(.key))}'
+    application_mode: single
+    file_name: "polars_schema.py"

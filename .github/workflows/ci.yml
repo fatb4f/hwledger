@@ -1,0 +1,80 @@
+name: hwledger Phase-A validation
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+env:
+  WEAVER_VERSION: v0.30.0
+  WEAVER_SHA256: 2df1261d2418029ca881d90eb1409a1d187d0f807b0b5f2ca8569c7ff5eb7791
+  AGY_ADMIN_REPO: https://github.com/fatb4f/agy-admin-golang.git
+  AGY_ADMIN_SHA: 63a3be19a5ea00fc80159ff695459a1417191349
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.5"
+          cache: false
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/go/pkg/mod
+            ~/.cache/go-build
+          key: ${{ runner.os }}-go-1.27.5-${{ hashFiles('scripts/cue_pin.env') }}-${{ env.AGY_ADMIN_SHA }}
+          restore-keys: |
+            ${{ runner.os }}-go-1.27.5-
+
+      - name: Install pinned CUE v0.19.0 master
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          CUE_INSTALL_DIR="$HOME/.local/bin" bash scripts/install_cue_master.sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install OpenTelemetry Weaver v0.30.0
+        run: |
+          mkdir -p "$HOME/.local/bin" /tmp/weaver-extract
+          curl -fsSL "https://github.com/open-telemetry/weaver/releases/download/${WEAVER_VERSION}/weaver-x86_64-unknown-linux-gnu.tar.xz" \
+            -o /tmp/weaver.tar.xz
+          printf '%s  %s\n' "${WEAVER_SHA256}" /tmp/weaver.tar.xz | sha256sum -c -
+          tar -xJf /tmp/weaver.tar.xz -C /tmp/weaver-extract
+          install -m 0755 /tmp/weaver-extract/*/weaver "$HOME/.local/bin/weaver"
+          rm -rf /tmp/weaver.tar.xz /tmp/weaver-extract
+          "$HOME/.local/bin/weaver" --version
+
+      - name: Build pinned agy-admin-golang
+        run: |
+          mkdir -p "$HOME/.local/bin"
+          git clone --no-checkout "${AGY_ADMIN_REPO}" /tmp/agy-admin-src
+          git -C /tmp/agy-admin-src fetch --depth 1 origin "${AGY_ADMIN_SHA}"
+          git -C /tmp/agy-admin-src checkout --detach "${AGY_ADMIN_SHA}"
+          (cd /tmp/agy-admin-src && go build -o "$HOME/.local/bin/agy-admin" ./cmd/agy-admin)
+          rm -rf /tmp/agy-admin-src
+          "$HOME/.local/bin/agy-admin" version
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.13"
+          enable-cache: false
+
+      - name: Sync locked Python environment (runtime + codegen)
+        run: uv sync --frozen --group codegen
+
+      - name: Run hwledger Phase-A qualification gates (HW-G0..HW-G5)
+        run: bash scripts/validate.sh

@@ -1,0 +1,33 @@
+{
+  "seedId": "seed-hwledger-phase-a-001",
+  "conversation": {
+    "conversationId": "conv-hwledger-phase-a-001",
+    "surface": "cli",
+    "promptDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repository": "https://github.com/fatb4f/hwledger.git",
+  "baseRef": "refs/heads/integration/main",
+  "baseCommit": "4833279d1665f0560784954b086bc5d8028517d8",
+  "targetRole": "feature",
+  "targetBranch": "feat/phase-a-bootstrap",
+  "worktreePath": "/home/dev/src/worktrees/hwledger/feat-phase-a-bootstrap",
+  "locked": false,
+  "storage": "filesystem",
+  "treeSnapshot": {
+    "repo": "https://github.com/fatb4f/hwledger.git",
+    "ref": "refs/heads/integration/main",
+    "commitOID": "4833279d1665f0560784954b086bc5d8028517d8",
+    "entries": [
+      {"path": "AGENTS.md", "kind": "file", "mode": "0644"},
+      {"path": "README.md", "kind": "file", "mode": "0644"},
+      {"path": ".agents/agy-admin.cue", "kind": "file", "mode": "0644"},
+      {"path": "contracts/governance/agy_tree_policy.cue", "kind": "file", "mode": "0644"},
+      {"path": "schema/tier1/contracts.cue", "kind": "file", "mode": "0644"},
+      {"path": "schema/tier2/entailment.cue", "kind": "file", "mode": "0644"},
+      {"path": "semconv/model/hwledger.yaml", "kind": "file", "mode": "0644"},
+      {"path": "py/hwledger/wire.py", "kind": "file", "mode": "0644"}
+    ],
+    "untracked": [],
+    "ignoredDirty": []
+  }
+}

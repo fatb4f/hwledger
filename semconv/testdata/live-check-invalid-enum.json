@@ -1,0 +1,29 @@
+[
+  {
+    "resource": {
+      "attributes": [
+        {"name": "hwledger.entity.id", "value": "inv:psu-bad-01"},
+        {"name": "hwledger.entity.source_kind", "value": "inventory"},
+        {"name": "hwledger.entity.taxon", "value": "power:ac_dc_psu"},
+        {"name": "hwledger.electrical.voltage_class", "value": "mains_ac"},
+        {"name": "hwledger.workbench.id", "value": "home-300v-iso"}
+      ]
+    }
+  },
+  {
+    "span": {
+      "name": "hwledger.entailment.evaluate",
+      "kind": "internal",
+      "attributes": [
+        {"name": "hwledger.pipeline.run_id", "value": "20261228T120000Z"},
+        {"name": "hwledger.entity.id", "value": "inv:psu-bad-01"},
+        {"name": "hwledger.entity.source_kind", "value": "inventory"},
+        {"name": "hwledger.entity.taxon", "value": "power:ac_dc_psu"},
+        {"name": "hwledger.electrical.voltage_class", "value": "BOGUS_VOLTAGE"},
+        {"name": "hwledger.workbench.id", "value": "home-300v-iso"},
+        {"name": "hwledger.cbf.admitted", "value": false},
+        {"name": "hwledger.pipeline.redaction_clean", "value": true}
+      ]
+    }
+  }
+]

@@ -1,0 +1,36 @@
+# semconv/live-check.weaver.toml
+# Deterministic Weaver V2 live-check configuration for hwledger.* spans.
+# Passed explicitly via `--config semconv/live-check.weaver.toml`.
+
+[live-check]
+search_all_attributes = true
+
+[[live-check.matchers]]
+id = "hwledger.pipeline.ingest"
+sample_type = "span"
+when = 'name == "hwledger.pipeline.ingest" || name.startsWith("hwledger.pipeline.ingest ")'
+signal = "hwledger.pipeline.ingest"
+
+[[live-check.matchers]]
+id = "hwledger.entailment.evaluate"
+sample_type = "span"
+when = 'name == "hwledger.entailment.evaluate" || name.startsWith("hwledger.entailment.evaluate ")'
+signal = "hwledger.entailment.evaluate"
+
+[[live-check.matchers]]
+id = "hwledger.cbf.gate"
+sample_type = "span"
+when = 'name == "hwledger.cbf.gate" || name.startsWith("hwledger.cbf.gate ")'
+signal = "hwledger.cbf.gate"
+
+[[live-check.matchers]]
+id = "hwledger.allocation.solve"
+sample_type = "span"
+when = 'name == "hwledger.allocation.solve" || name.startsWith("hwledger.allocation.solve ")'
+signal = "hwledger.allocation.solve"
+
+[[live-check.matchers]]
+id = "hwledger.salvage.audit"
+sample_type = "span"
+when = 'name == "hwledger.salvage.audit" || name.startsWith("hwledger.salvage.audit ")'
+signal = "hwledger.salvage.audit"
